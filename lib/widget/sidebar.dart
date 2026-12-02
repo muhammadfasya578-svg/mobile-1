@@ -32,7 +32,7 @@ class Sidebar extends StatelessWidget {
               child: Icon(
                 isActive ? activeIcon : inactiveIcon,
                 color: Colors.grey.shade600,
-                size: 22,
+                size: 20,
               ),
             ),
             const SizedBox(height: 4),
@@ -57,7 +57,18 @@ class Sidebar extends StatelessWidget {
           // Logo Flutter bawaan (tanpa file gambar)
           const Padding(
             padding: EdgeInsets.only(top: 30, bottom: 40),
-            child: FlutterLogo(size: 40),
+            child: Column(
+              children: [
+                const FlutterLogo(size: 40),
+                const SizedBox(height: 10),
+                Text('hello world',
+                  style: TextStyle(
+                    fontSize: 15,
+                    color: Colors.grey,
+                  ),
+                )
+              ],
+            )
           ),
 
           _menuItem(
@@ -66,6 +77,13 @@ class Sidebar extends StatelessWidget {
             activeIcon: Icons.desktop_windows,
             inactiveIcon: Icons.desktop_windows_outlined,
             onTap: () {},
+          ),
+          _menuItem(
+              route: 'dashboard',
+              title: 'dashboard',
+              activeIcon: Icons.dashboard,
+              inactiveIcon: Icons.dashboard_outlined,
+              onTap: () {},
           ),
           _menuItem(
             route: 'task',
